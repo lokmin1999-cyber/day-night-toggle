@@ -1,0 +1,68 @@
+:root{
+  --sky:#1b1868; --cloud:#17145a; --bird:#08062e; --far:#18155c; --near:#141150;
+  --tree:#0b0938; --water:#211d7c; --bush:#121050;
+  --t-sky:#4a3fd6; --t-mountain:#8d80e8; --t-land:#3b31c4; --t-river:#5b52ee; --t-cloud:#6d63e6;
+  --knob:#f7f6ff;
+}
+body.day{
+  --sky:#9bd8f7; --cloud:#e8f7ff; --bird:#31507a; --far:#7fb8c9; --near:#6fbf8b;
+  --tree:#2f7a5c; --water:#5aaee0; --bush:#3f9468;
+  --t-sky:#72cbf5; --t-mountain:#b9d7ee; --t-land:#62bd7e; --t-river:#3f9fe3; --t-cloud:#ffffff;
+  --knob:#ffd447;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{height:100vh;height:100dvh;overflow:hidden;display:grid;place-items:center}
+
+.scene{position:fixed;inset:0;width:100%;height:100%}
+.scene *,.inside *{transition:fill .8s ease}
+.sky{fill:var(--sky)}
+.halo{fill:#fff;opacity:.05;transition:opacity .8s}
+.day .halo{opacity:.5}
+.clouds path{fill:var(--cloud)}
+.birds path{fill:var(--bird)}
+.far{fill:var(--far)}
+.near{fill:var(--near)}
+.trees path,.trees use{fill:var(--tree)}
+.water{fill:var(--water)}
+.bushes path{fill:var(--bush)}
+.birds{animation:glide 7s ease-in-out infinite alternate}
+@keyframes glide{to{transform:translate(14px,-5px)}}
+
+.toggle{
+  --w:clamp(200px,32vmin,300px);
+  position:relative;width:var(--w);aspect-ratio:130/76;border:0;border-radius:999px;
+  overflow:hidden;cursor:pointer;background:none;
+  box-shadow:0 12px 30px rgba(5,3,40,.45);
+  transition:transform .2s,box-shadow .3s;
+  -webkit-tap-highlight-color:transparent;
+}
+.toggle:hover{transform:scale(1.04);box-shadow:0 16px 40px rgba(5,3,40,.55),0 0 24px rgba(141,128,232,.5)}
+.toggle:active{transform:scale(.96)}
+.toggle:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.inside{position:absolute;inset:0;width:100%;height:100%}
+.t-sky{fill:var(--t-sky)}
+.t-mountain{fill:var(--t-mountain)}
+.t-land{fill:var(--t-land)}
+.t-river{fill:var(--t-river)}
+.t-cloud path{fill:var(--t-cloud)}
+.stars{fill:#fff;transition:opacity .5s;animation:twinkle 2s ease-in-out infinite alternate}
+@keyframes twinkle{to{fill-opacity:.35}}
+.day .stars{opacity:0}
+.t-cloud{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}
+.day .t-cloud{opacity:1;transform:none}
+
+.knob{
+  position:absolute;top:5.3%;left:3.1%;width:52.3%;aspect-ratio:1;border-radius:50%;
+  background:var(--knob);box-shadow:0 4px 12px rgba(10,5,60,.35);
+  transition:left .65s cubic-bezier(.68,-.35,.27,1.35),background-color .65s;
+}
+.day .knob{left:44.6%}
+.knob svg{position:absolute;inset:15%;width:70%;height:70%;transition:transform .65s,opacity .4s}
+.moon{fill:#3f35b5}
+.sun{fill:#fff;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:0;transform:rotate(-180deg) scale(.3)}
+.day .sun{opacity:1;transform:none}
+.day .moon{opacity:0;transform:rotate(180deg) scale(.3)}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+}
